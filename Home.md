@@ -47,8 +47,8 @@ The controller manager must be within the ns "ch4_seven_dof_arm_config".
 The controller definition must be within the ns "ch4_seven_dof_arm_config"
 
 ```
-  <node name="seven_dof_arm_controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
-    output="screen" ns="/ch4_seven_dof_arm_config" args="seven_dof_arm_joint_controller 						      gripper_controller"/>
+<node name="seven_dof_arm_controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+    output="screen" ns="/ch4_seven_dof_arm_config" args="seven_dof_arm_joint_controller gripper_controller"/>
 ```
 
 ```
