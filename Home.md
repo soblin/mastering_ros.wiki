@@ -27,7 +27,7 @@ Set the `robotNamespace` to "ch4_seven_dof_arm_config".
 
 - `/config/controllers.yaml`
 
-The controllers's name must within the namespace "ch4_seven_dof_arm_config".
+The controllers's name must be within the namespace "ch4_seven_dof_arm_config".
 
 ```
 controller_list:
@@ -37,3 +37,28 @@ controller_list:
   - name: ch4_seven_dof_arm_config/gripper_controller
 ```
 
+## ch4_seven_dof_arm_gazebo
+
+- `/launch/seven_dof_arm_trajectory_controller.launch`
+- `/config/trajectory_control.yaml`
+
+The controller manager must be within the ns "ch4_seven_dof_arm_config".
+
+The controller definition must be within the ns "ch4_seven_dof_arm_config"
+
+```
+  <node name="seven_dof_arm_controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+    output="screen" ns="/ch4_seven_dof_arm_config" args="seven_dof_arm_joint_controller 						      gripper_controller"/>
+=====================
+ch4_seven_dof_arm_config:
+  seven_dof_arm_joint_controller:
+    type: "position_controllers/JointTrajectoryController"
+    joints:
+      - shoulder_pan_joint
+      - shoulder_pitch_joint
+==========
+  gripper_controller:
+    type: "position_controllers/JointTrajectoryController"
+    joints:
+==========
+```
