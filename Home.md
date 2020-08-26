@@ -49,7 +49,9 @@ The controller definition must be within the ns "ch4_seven_dof_arm_config"
 ```
   <node name="seven_dof_arm_controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
     output="screen" ns="/ch4_seven_dof_arm_config" args="seven_dof_arm_joint_controller 						      gripper_controller"/>
-=====================
+```
+
+```
 ch4_seven_dof_arm_config:
   seven_dof_arm_joint_controller:
     type: "position_controllers/JointTrajectoryController"
@@ -62,3 +64,28 @@ ch4_seven_dof_arm_config:
     joints:
 ==========
 ```
+
+- `/launch/seven_dof_arm_gazebo_states.launch`
+- `/config/seven_dof_arm_gazebo_joint_states.yaml`
+
+The controller manager must be within the ns "ch4_seven_dof_arm_config".
+
+The controller definition must be within the ns "ch4_seven_dof_arm_config"
+
+```
+  <node name="joint_controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+		output="screen" ns="/ch4_seven_dof_arm_config" args="joint_state_controller" />
+
+  <!-- convert joint states to TF transforms for rviz, etc -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"
+	respawn="false" output="screen">
+    <remap from="/joint_states" to="/ch4_seven_dof_arm_config/joint_states" />
+  </node>
+```
+
+```
+ch4_seven_dof_arm_config:
+  # Publish all joint states -----------------------------------
+  joint_state_controller:
+    type: joint_state_controller/JointStateController
+    publish_rate: 50  
