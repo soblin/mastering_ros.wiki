@@ -14,6 +14,8 @@ The settings of namespace is critical.
 
 - `/urdf/ch4_seven_dof_arm_gazebo.xacro`
 
+Set the `robotNamespace` to "ch4_seven_dof_arm_config".
+
 ```
   <gazebo>
     <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
@@ -22,3 +24,16 @@ The settings of namespace is critical.
     </plugin>
   </gazebo>
 ```
+
+- `/config/controllers.yaml`
+
+The controllers's name must within the namespace "ch4_seven_dof_arm_config".
+
+```
+controller_list:
+  - name: ch4_seven_dof_arm_config/seven_dof_arm_joint_controller
+    action_ns: FollowJointTrajectory
+  =============
+  - name: ch4_seven_dof_arm_config/gripper_controller
+```
+
