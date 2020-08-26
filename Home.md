@@ -89,3 +89,7 @@ ch4_seven_dof_arm_config:
   joint_state_controller:
     type: joint_state_controller/JointStateController
     publish_rate: 50  
+
+## For error "failed to validate trajectory"
+
+https://answers.ros.org/question/252114/failed-to-validate-trajectory-couldnt-receive-full-current-joint-state-within-1s-error/
